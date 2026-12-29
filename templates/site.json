@@ -15,16 +15,23 @@
     "assets": [
       { "id": "hero", "file": "assets/hero.webp", "alt": "〔Hero 形象照〕", "status": "pending" },
       { "id": "about", "file": "assets/about.webp", "alt": "〔About 照〕", "status": "pending" },
-      { "id": "whyme", "file": "assets/whyme.webp", "alt": "〔圆头像〕", "status": "pending" }
+      { "id": "whyme", "file": "assets/whyme.webp", "alt": "〔圆头像〕", "status": "pending" },
+      { "id": "life", "file": "assets/life/", "alt": "〔历程照，按年份多张〕", "status": "pending" },
+      { "id": "works", "file": "assets/works/", "alt": "〔作品图 / AI 代表作图〕", "status": "pending" },
+      { "id": "voice", "file": "assets/voice/", "alt": "〔评价头像，可选〕", "status": "pending" }
     ]
   },
   "modules": [
     { "id": "hero", "label": "首页定位", "status": "pending", "content": { "tagline": "〔状态标签〕", "headline": "〔口号〕", "sub": "〔一句话定位〕", "stats": [] } },
     { "id": "about", "label": "个人经历", "status": "pending", "content": { "bio": "〔自述短文〕", "roles": [] } },
+    { "id": "life", "label": "历程照片墙", "status": "pending", "items": [] },
     { "id": "skills", "label": "核心能力", "status": "pending", "content": { "items": [] } },
+    { "id": "accounts", "label": "我的账号", "status": "pending", "content": { "items": [] } },
     { "id": "works", "label": "代表作品", "status": "pending", "items": [] },
     { "id": "services", "label": "产品服务", "status": "pending", "content": { "items": [] } },
     { "id": "views", "label": "方法观点", "status": "pending", "content": { "items": [] } },
+    { "id": "why", "label": "为什么选我", "status": "pending", "content": { "items": [] } },
+    { "id": "voice", "label": "用户反馈", "status": "pending", "items": [] },
     { "id": "process", "label": "合作流程", "status": "pending", "content": { "steps": [] } },
     { "id": "contact", "label": "联系方式", "status": "pending", "content": { "cta": "〔收口 CTA〕", "channels": [] } }
   ]
