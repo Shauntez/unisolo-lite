@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>〔称呼〕 · 个人主页</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
+<style>
+  /* 色板变量：选定配色后从库内取 bg / card / accent；text/sub/line 按深浅板套 */
+  :root{
+    --bg:#0e0d10; --card:#1a181d; --card-2:#211e24; --line:#2b2831;
+    --text:#f2f0f3; --sub:#9a94a0; --accent:#e83a9b; --accent-soft:rgba(232,58,155,.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--text);font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px;}
+  nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:64px;}
+  .brand{font-weight:700;font-size:17px;}
+  .brand span{color:var(--accent);}
+  .nav-links{display:flex;gap:26px;font-size:14px;}
+  .nav-links a{color:var(--sub);text-decoration:none;}
+  @media(max-width:720px){.nav-links{display:none;}}
+  header.hero{padding:60px 0;}
+  .hero-in{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:end;}
+  h1{font-size:44px;line-height:1.28;font-weight:900;max-width:560px;}
+  h1 .hl{color:var(--accent);}
+  .hero-sub{margin-top:22px;font-size:17px;color:var(--sub);max-width:520px;}
+  .hero-tags{margin-top:28px;display:flex;gap:10px;flex-wrap:wrap;}
+  .chip{font-size:13px;color:var(--sub);border:1px solid var(--line);border-radius:8px;padding:7px 13px;}
+  .hero-visual img{display:block;width:380px;height:auto;max-height:470px;object-fit:contain;margin:0 auto;}
+  .hero-stats{display:flex;gap:14px;margin-top:24px;}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;min-width:150px;}
+  .stat .k{font-size:13px;color:var(--sub);}
+  .stat .d{font-size:14px;margin-top:8px;}
+  section{padding:64px 0;border-top:1px solid var(--line);}
+  .sec-label{font-size:13px;color:var(--accent);letter-spacing:2px;margin-bottom:14px;}
+  h2{font-size:30px;font-weight:700;margin-bottom:20px;}
+  .lead{color:var(--sub);max-width:680px;}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:28px;}
+  @media(max-width:960px){.grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:520px){.grid{grid-template-columns:1fr;}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;}
+  .card h3{font-size:16px;margin-bottom:8px;}
+  .card p{color:var(--sub);font-size:14px;}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px;}
+  @media(max-width:720px){.steps{grid-template-columns:1fr;}}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;}
+  .step .num{font-size:28px;font-weight:900;color:var(--accent);opacity:.85;}
+  .step h3{font-size:15px;margin:10px 0 6px;}
+  .step p{color:var(--sub);font-size:13px;}
+  .why-wrap{position:relative;max-width:880px;height:340px;margin:0 auto;}
+  .why-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);}
+  .why-center img{width:220px;height:220px;border-radius:50%;object-fit:cover;border:1px solid var(--line);}
+  .why-item{position:absolute;width:44%;}
+  .why-item h3{font-size:19px;margin-bottom:6px;}
+  .why-item p{color:var(--sub);font-size:14px;}
+  .why-item.left{text-align:right;}
+  .why-item.tl{top:0;left:0;} .why-item.tr{top:0;right:0;}
+  .why-item.bl{bottom:0;left:0;} .why-item.br{bottom:0;right:0;}
+  @media(max-width:720px){
+    .why-wrap{height:auto;display:grid;gap:22px;}
+    .why-center{position:static;transform:none;margin:0 auto 26px;}
+    .why-item{position:static;width:100%;}
+  }
+  .voice{border:1px solid var(--line);background:var(--card-2);border-radius:12px;padding:12px 18px;}
+  .work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px;}
+  @media(max-width:720px){.work-grid{grid-template-columns:1fr;}}
+  .work{background:var(--card);border:1px solid var(--line);border-radius:16px;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;color:var(--sub);font-size:14px;}
+  footer.end{padding:80px 0 64px;text-align:center;}
+  .end-sub{color:var(--sub);margin-top:14px;}
+  .end-contact{margin-top:30px;color:var(--sub);font-size:15px;}
+  .end-contact a{color:var(--accent);text-decoration:none;}
+  @media(max-width:860px){.hero-in{grid-template-columns:1fr;}.hero-visual{max-width:320px;margin:0 auto;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <div class="brand">〔称呼〕 <span>〔英文名〕</span></div>
+    <div class="nav-links">
+      <a href="#about">关于</a><a href="#life">历程</a><a href="#skills">擅长</a>
+      <a href="#process">流程</a><a href="#why">为什么选我</a><a href="#contact">联系</a>
+    </div>
+  </div>
+</nav>
+
+<!-- hero 封面：hero.png 为 Hero 胸像 -->
+<header class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <div class="sec-label">〔可对接合作〕</div>
+      <h1>〔大口号〕<br><span class="hl">〔高亮半句〕</span></h1>
+      <p class="hero-sub">〔一句话定位：帮哪类人解决什么问题〕</p>
+      <div class="hero-tags"><span class="chip">〔标签〕</span><span class="chip">〔标签〕</span></div>
+      <div class="hero-stats">
+        <div class="stat"><div class="k">〔指标〕</div><div class="d">〔结果〕</div></div>
+        <div class="stat"><div class="k">〔指标〕</div><div class="d">〔结果〕</div></div>
+      </div>
+    </div>
+    <div class="hero-visual"><img src="assets/hero.png" alt="形象照"></div>
+  </div>
+</header>
+
+<!-- about 自我介绍：about.png 为 About 照 -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-label">关于</div>
+    <h2>〔自述标题〕</h2>
+    <p class="lead">〔自述短文 80–150 字〕</p>
+  </div>
+</section>
+
+<!-- life 历程照片墙 -->
+<section id="life">
+  <div class="wrap">
+    <div class="sec-label">历程</div>
+    <h2>一路走过</h2>
+    <p class="lead">〔按年份排历程照与节点说明〕</p>
+  </div>
+</section>
+
+<!-- skills 擅长能力 -->
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-label">擅长</div>
+    <h2>我能帮你做什么</h2>
+    <div class="grid">
+      <div class="card"><h3>〔能力名〕</h3><p>〔说明 + 交付物〕</p></div>
+      <div class="card"><h3>〔能力名〕</h3><p>〔说明 + 交付物〕</p></div>
+      <div class="card"><h3>〔能力名〕</h3><p>〔说明 + 交付物〕</p></div>
+      <div class="card"><h3>〔能力名〕</h3><p>〔说明 + 交付物〕</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- process 合作流程 -->
+<section id="process">
+  <div class="wrap">
+    <div class="sec-label">流程</div>
+    <h2>合作流程</h2>
+    <div class="steps">
+      <div class="step"><div class="num">01</div><h3>〔步骤名〕</h3><p>〔我做什么 / 客户配合 / 交付物〕</p></div>
+      <div class="step"><div class="num">02</div><h3>〔步骤名〕</h3><p>〔我做什么 / 客户配合 / 交付物〕</p></div>
+      <div class="step"><div class="num">03</div><h3>〔步骤名〕</h3><p>〔我做什么 / 客户配合 / 交付物〕</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- why 为什么选我：whyme.png 为居中圆头像 -->
+<section id="why">
+  <div class="wrap">
+    <div class="sec-label">为什么选我</div>
+    <div class="why-wrap">
+      <div class="why-center"><img src="assets/whyme.png" alt="头像"></div>
+      <div class="why-item tl"><h3>〔卖点 1〕</h3><p>〔说明 + 事例〕</p></div>
+      <div class="why-item tr"><h3>〔卖点 2〕</h3><p>〔说明 + 事例〕</p></div>
+      <div class="why-item bl left"><h3>〔卖点 3〕</h3><p>〔说明 + 事例〕</p></div>
+      <div class="why-item br left"><h3>〔卖点 4〕</h3><p>〔说明 + 事例〕</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- voice 用户反馈 -->
+<section id="voice">
+  <div class="wrap">
+    <div class="sec-label">合作方怎么说</div>
+    <h2>用户反馈</h2>
+    <div class="voice">〔已授权评价：称呼 / 身份 / 原话〕</div>
+  </div>
+</section>
+
+<!-- works 作品与 AI 作品 -->
+<section id="works">
+  <div class="wrap">
+    <div class="sec-label">作品</div>
+    <h2>代表作与 AI 作品</h2>
+    <div class="work-grid">
+      <div class="work">〔作品 1〕</div>
+      <div class="work">〔作品 2〕</div>
+      <div class="work">〔作品 3〕</div>
+    </div>
+  </div>
+</section>
+
+<!-- contact 结语与联系 -->
+<footer id="contact" class="end">
+  <div class="wrap">
+    <h2>〔结语口号〕</h2>
+    <p class="end-sub">〔邀请语〕</p>
+    <p class="end-contact">〔收口 CTA〕 · <a href="〔联系方式 / 账号〕">〔联系方式〕</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
