@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>风格套件库 · 100 套样板墙</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:#141316;color:#ece9ee;font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.7;padding:32px 24px;}
+  .wrap{max-width:1120px;margin:0 auto;}
+  .head h1{font-size:26px;font-weight:900;}
+  .head p{color:#9a94a0;margin-top:6px;font-size:14px;}
+  .count{margin-top:10px;font-size:13px;color:#9a94a0;}
+  .count b{color:#ece9ee;}
+
+  .toolbar{position:sticky;top:0;z-index:30;background:#141316ee;backdrop-filter:blur(10px);padding:16px 0;margin:20px 0 8px;border-bottom:1px solid #2b2831;}
+  .search{width:100%;padding:11px 16px;border:1px solid #2b2831;border-radius:12px;background:#1c1a1f;color:#ece9ee;font-size:14px;}
+  .search::placeholder{color:#6f6a72;}
+  .filters{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;}
+  .filters select{padding:8px 12px;border:1px solid #2b2831;border-radius:10px;background:#1c1a1f;color:#ece9ee;font-size:13px;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{font-size:12px;color:#9a94a0;border:1px solid #2b2831;border-radius:999px;padding:6px 13px;cursor:pointer;}
+  .chip.on{color:#fff;border-color:#8B5CF6;background:#8B5CF622;}
+
+  .tier-head{display:flex;align-items:baseline;gap:12px;margin:34px 0 16px;}
+  .tier-head h2{font-size:18px;font-weight:800;}
+  .tier-head span{font-size:13px;color:#9a94a0;}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;}
+  @media(max-width:860px){.grid{grid-template-columns:1fr;}}
+
+  .swatch{border:1px solid #2b2831;border-radius:20px;overflow:hidden;background:#1c1a1f;}
+  .mini{position:relative;display:grid;grid-template-columns:1.2fr .8fr;gap:16px;align-items:end;padding:24px 24px 20px;min-height:210px;overflow:hidden;background:var(--bg);}
+  .mini-tag{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:4px 12px;margin-bottom:14px;}
+  .mini-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);}
+  .mini-title{font-size:20px;font-weight:900;line-height:1.35;color:var(--text);}
+  .mini-title span{color:var(--accent);}
+  .mini-sub{margin-top:10px;font-size:13px;color:var(--sub);max-width:300px;}
+  .mini-actions{margin-top:14px;}
+  .btn{display:inline-flex;font-size:13px;font-weight:500;padding:9px 16px;border-radius:9px;background:var(--accent);color:var(--btn-text);}
+  .mini-avatar{position:absolute;right:24px;bottom:16px;width:110px;height:110px;border-radius:50%;object-fit:cover;border:1px solid var(--line);}
+  .swatch-meta{display:flex;justify-content:space-between;align-items:center;padding:13px 18px;border-top:1px solid #2b2831;gap:10px;}
+  .swatch-name{font-size:14px;font-weight:700;}
+  .swatch-id{font-size:12px;color:#9a94a0;margin-top:2px;}
+  .dots{display:flex;gap:6px;}
+  .dot{width:14px;height:14px;border-radius:4px;border:1px solid rgba(255,255,255,.15);}
+  .badge{font-size:11px;border-radius:6px;padding:2px 8px;margin-left:8px;}
+  .badge.hero{background:#8B5CF622;color:#c4b5fd;}
+  .badge.pick{background:#16a34a1f;color:#86efac;}
+  .badge.alt{background:#2b2831;color:#9a94a0;}
+  .empty{padding:60px 0;text-align:center;color:#9a94a0;font-size:15px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h1>风格套件库 · 100 套样板墙</h1>
+    <p>每套含色板 + 骨架 + 纹理 + 光影 + 卡片质感 + 动效；先按档案标签挑套件，挑定编号后再套完整主页。</p>
+    <div class="count">共 <b id="total">0</b> 套 · 主推 <b>5</b> · 精选 <b>30</b> · 备选 <b>65</b></div>
+  </div>
+
+  <div class="toolbar">
+    <input class="search" id="search" placeholder="搜索名称 / 编号 / 标签，如：商务、儿童、黑金、科技…">
+    <div class="filters">
+      <select id="f-tier"><option value="">层级：全部</option><option value="hero">主推</option><option value="pick">精选</option><option value="alt">备选</option></select>
+      <select id="f-family"><option value="">行业族：全部</option></select>
+      <select id="f-shade"><option value="">深浅：全部</option><option value="浅">浅色板</option><option value="深">深色板</option></select>
+      <select id="f-aud"><option value="">人群：全部</option><option value="男">男</option><option value="女">女</option><option value="通用">通用</option></select>
+      <select id="f-fx"><option value="">动效：全部</option><option value="F0">无</option><option value="F1">轻</option></select>
+    </div>
+  </div>
+
+  <div id="walls"></div>
+  <div class="empty" id="empty" style="display:none;">没有匹配的套件，换个关键词或放宽筛选条件。</div>
+</div>
+
+<script>
+const FAMILY = {
+  BIZ:"商务专业", TECH:"科技理性", PREM:"高级沉稳", WARM:"温暖亲和", NAT:"自然治愈",
+  MAC:"马卡龙柔美", POP:"活力创意", CN:"新中式东方", MIN:"极简中性", KID:"儿童亲子",
+  BEAU:"美业时尚", FOOD:"餐饮食品", EDU:"教育文化", FIN:"金融法律", HEAL:"医疗健康",
+  SPORT:"运动户外", CRAFT:"文创手作", TOY:"潮玩新媒体", WOM:"女性向生活"
+};
+// 数据：id,名称,层级,族,深浅,人群,调性,骨架,纹理,光影,卡片,动效,bg,card,accent,标签
+const DATA = [
+["S-BIZ-01","冷调商务蓝","hero","BIZ","浅","通用","干练","L1","T2","G2","C1","F1","#F7F9FB","#ffffff","#2A6DB0","商务,企业,专业,可信,蓝"],
+["S-BIZ-02","藏青商务","pick","BIZ","浅","通用","稳重","L1","T0","G1","C5","F0","#F4F6F9","#ffffff","#1F3A5F","商务,藏青,稳重,正装"],
+["S-BIZ-03","炭灰干练","pick","BIZ","浅","通用","克制","L2","T0","G1","C5","F0","#F5F6F7","#ffffff","#374151","商务,灰,干练,极简"],
+["S-BIZ-04","酒红商务","alt","BIZ","深","成熟","正式","L1","T0","G3","C1","F0","#1C1316","#2A1B20","#9E3B4E","商务,酒红,成熟,传统"],
+["S-BIZ-05","雾蓝正装","alt","BIZ","浅","男","干练","L3","T1","G2","C2","F1","#EEF3F7","#ffffff","#3D6E96","商务,雾蓝,顾问,专业"],
+["S-BIZ-06","深灰商务","alt","BIZ","深","通用","沉稳","L1","T2","G3","C5","F1","#15171A","#202327","#5B8DB8","商务,深灰,科技商务,稳重"],
+
+["S-TECH-01","黑曜石紫","hero","TECH","深","青年","未来","L1","T1","G4","C4","F1","#0B0F19","#161B26","#8B5CF6","科技,紫,未来,开发者,数字"],
+["S-TECH-02","深海青","pick","TECH","深","通用","秩序","L3","T2","G3","C4","F1","#0A192F","#112240","#64FFDA","科技,青,冷峻,产品"],
+["S-TECH-03","青碧科技","pick","TECH","深","通用","清新","L1","T6","G4","C2","F1","#0B1B1C","#132B2C","#2DD4BF","科技,碧青,创意,新媒介"],
+["S-TECH-04","冷灰电蓝","alt","TECH","深","青年","硬朗","L5","T2","G3","C5","F0","#0E1116","#171C24","#3B82F6","科技,电蓝,硬派,男性"],
+["S-TECH-05","极光绿黑","alt","TECH","深","青年","活力","L1","T6","G4","C4","F1","#08120F","#11201B","#34D399","科技,极光,绿,开发者"],
+["S-TECH-06","银灰赛博","alt","TECH","浅","通用","理性","L3","T1","G1","C5","F0","#F2F4F6","#ffffff","#475569","科技,银灰,理性,数据"],
+["S-TECH-07","紫蓝渐变","alt","TECH","深","青年","潮流","L4","T6","G4","C4","F1","#0D0B1E","#1A1730","#7C6FF0","科技,渐变,紫蓝,新媒体"],
+
+["S-PREM-01","暗岩琥珀","hero","PREM","深","成熟","高端","L1","T5","G3","C2","F0","#0F172A","#1E293B","#F59E0B","高端,琥珀,成熟,服务"],
+["S-PREM-02","墨绿金","pick","PREM","深","成熟","文化","L2","T4","G3","C3","F0","#101512","#1a211c","#c9a86a","高端,墨绿,金,文化"],
+["S-PREM-03","夜酒红玫","pick","PREM","深","成熟女性","高端","L1","T5","G4","C4","F1","#170d12","#241419","#e0567a","高端,酒红,玫,女性"],
+["S-PREM-04","黑金","pick","PREM","深","成熟","奢华","L2","T1","G3","C2","F0","#11100D","#1C1913","#C9A24B","高端,黑金,奢华,服务"],
+["S-PREM-05","深棕胡桃","alt","PREM","深","成熟","温暖厚重","L3","T4","G2","C3","F0","#171210","#241B16","#A9744F","高端,胡桃棕,手作,成熟"],
+["S-PREM-06","暗夜墨蓝","alt","PREM","深","通用","内敛","L1","T0","G3","C5","F0","#0D1117","#161B22","#5B6B82","高端,墨蓝,内敛,企业"],
+["S-PREM-07","驼色羊绒","pick","PREM","浅","成熟","质感","L2","T5","G2","C3","F1","#EFE9E1","#ffffff","#8A6D4F","高端,驼色,羊绒,质感"],
+
+["S-WARM-01","暖陶米白","hero","WARM","浅","通用","亲切","L1","T4","G2","C3","F1","#FAF8F5","#ffffff","#D97B4F","温暖,陶土,手艺人,门店"],
+["S-WARM-02","燕麦奶茶","pick","WARM","浅","通用","柔和","L2","T5","G2","C3","F0","#F7F1E8","#ffffff","#C68A5E","温暖,燕麦,奶茶,亲和"],
+["S-WARM-03","蜜桃橙","pick","WARM","浅","青年","热情","L5","T0","G2","C2","F1","#FFF6F0","#ffffff","#E8865A","温暖,蜜桃,餐饮,生活服务"],
+["S-WARM-04","奶油黄","alt","WARM","浅","青年","轻快","L1","T1","G2","C3","F1","#FBF6EA","#ffffff","#D9A441","温暖,奶油,黄,轻快"],
+["S-WARM-05","暖杏橘","alt","WARM","浅","女性","温柔","L2","T3","G2","C3","F0","#FBEFE6","#ffffff","#D98B63","温暖,杏色,橘,女性"],
+["S-WARM-06","焦糖棕","alt","WARM","深","成熟","醇厚","L3","T4","G3","C3","F0","#1E1510","#2A1E16","#B8794A","温暖,焦糖,棕,成熟"],
+
+["S-NAT-01","鼠尾草黏土","pick","NAT","浅","通用","松弛","L2","T4","G2","C3","F0","#F3F0EA","#ffffff","#8A7A5E","自然,黏土,鼠尾草,生活"],
+["S-NAT-02","抹茶绿","pick","NAT","浅","通用","自然","L1","T5","G2","C3","F1","#F2F4EC","#ffffff","#6E8B57","自然,抹茶,绿,生活方式"],
+["S-NAT-03","雾蓝莫兰迪","pick","NAT","浅","女性","安静","L3","T0","G2","C5","F0","#EEF2F5","#ffffff","#7F95A8","自然,雾蓝,莫兰迪,安静"],
+["S-NAT-04","干枯玫瑰","alt","NAT","浅","女性","柔粉复古","L2","T5","G2","C3","F0","#F7F0F0","#ffffff","#C49A9A","自然,玫瑰,干枯,文创"],
+["S-NAT-05","陶土大地","alt","NAT","浅","通用","质朴","L5","T4","G1","C3","F0","#F3ECE4","#ffffff","#B07A5E","自然,陶土,大地,手艺人"],
+["S-NAT-06","青竹灰绿","alt","NAT","深","通用","沉静","L1","T2","G3","C5","F0","#121814","#1C241E","#6E9B7E","自然,竹,灰绿,沉静"],
+
+["S-MAC-01","马卡龙粉","pick","MAC","浅","女性","甜美","L2","T1","G2","C2","F1","#FFF2F5","#ffffff","#F3A6BC","马卡龙,粉,甜美,美业"],
+["S-MAC-02","马卡龙蓝","pick","MAC","浅","通用","通透","L1","T0","G2","C2","F0","#F0F6FF","#ffffff","#93C5FD","马卡龙,蓝,清爽,青年"],
+["S-MAC-03","马卡龙薄荷","alt","MAC","浅","女性","清新","L3","T5","G2","C3","F1","#EFFBF5","#ffffff","#8AD9BE","马卡龙,薄荷,清新,美业"],
+["S-MAC-04","薰衣草紫","alt","MAC","浅","女性","梦幻","L2","T6","G2","C2","F1","#F5F2FF","#ffffff","#B7A6F0","马卡龙,薰衣草,紫,文艺"],
+["S-MAC-05","马卡龙黄","alt","MAC","浅","青年","明亮","L1","T1","G2","C3","F0","#FFFBEB","#ffffff","#F5D76E","马卡龙,黄,明亮,活泼"],
+["S-MAC-06","樱花奶白","alt","MAC","浅","女性","柔和","L5","T3","G2","C2","F1","#FFF3F1","#ffffff","#F0A9B0","马卡龙,樱花,奶白,温柔"],
+
+["S-POP-01","暗夜粉","pick","POP","深","青年","潮酷","L1","T6","G4","C4","F1","#0e0d10","#1a181d","#e83a9b","活力,暗夜粉,潮牌,自媒体"],
+["S-POP-02","多巴胺橙","pick","POP","浅","青年","醒目","L5","T0","G2","C2","F1","#FFF7ED","#ffffff","#F97316","活力,多巴胺,橙,自媒体"],
+["S-POP-03","亮青活力","alt","POP","浅","青年","跳脱","L3","T2","G2","C2","F0","#ECFEFF","#ffffff","#06B6D4","活力,亮青,年轻,创意"],
+["S-POP-04","明黄撞色","alt","POP","浅","青年","张扬","L1","T7","G1","C2","F1","#FFFDF2","#ffffff","#EAB308","活力,明黄,撞色,活动"],
+["S-POP-05","荧光紫夜","alt","POP","深","青年","个性","L4","T6","G4","C4","F1","#120E1C","#1D1628","#A855F7","活力,荧光,紫夜,潮玩"],
+
+["S-CN-01","宣纸黛青","pick","CN","浅","通用","温润内敛","L2","T4","G1","C3","F0","#F6F3EC","#ffffff","#3F5C5A","新中式,宣纸,黛青,茶室"],
+["S-CN-02","江南水墨","alt","CN","浅","通用","清淡文雅","L3","T5","G1","C3","F0","#F4F5F3","#ffffff","#5C7A82","新中式,水墨,江南,文创"],
+["S-CN-03","朱红雅致","alt","CN","深","成熟","庄重","L1","T4","G3","C3","F0","#1A1412","#261B18","#B23A2E","新中式,朱红,庄重,传统"],
+["S-CN-04","青瓷月白","alt","CN","浅","女性","雅致","L2","T4","G2","C3","F1","#F1F4F1","#ffffff","#6E8B84","新中式,青瓷,月白,国风"],
+["S-CN-05","墨黑金纹","alt","CN","深","成熟","东方高端","L5","T7","G3","C3","F0","#131210","#201D18","#B9975B","新中式,墨黑,金纹,高端"],
+
+["S-MIN-01","极简灰阶","hero","MIN","深","通用","去色彩","L2","T0","G1","C5","F0","#121212","#1E1E1E","#888888","极简,灰阶,黑白,留白"],
+["S-MIN-02","云上舞白","pick","MIN","浅","通用","安静留白","L2","T5","G1","C5","F0","#F0EEE9","#ffffff","#6E665C","极简,留白,米白,中性"],
+["S-MIN-03","黑白极简","alt","MIN","深","通用","高对比","L3","T0","G1","C5","F0","#0F0F0F","#1A1A1A","#D4D4D4","极简,黑白,利落,通用"],
+["S-MIN-04","雾灰素面","alt","MIN","浅","通用","素净","L1","T0","G2","C5","F1","#F4F4F2","#ffffff","#7A7A76","极简,雾灰,素面,通用"],
+
+["S-KID-01","奶油糖果","pick","KID","浅","通用","童趣","L5","T1","G2","C2","F1","#FFF8F0","#ffffff","#FF9E6D","儿童,糖果,暖黄,亲子"],
+["S-KID-02","天空蓝泡泡","alt","KID","浅","男","活泼","L1","T3","G2","C2","F1","#F2F9FF","#ffffff","#5EB1EF","儿童,蓝,泡泡,活泼"],
+["S-KID-03","草莓奶昔","alt","KID","浅","女","甜美","L2","T1","G2","C2","F1","#FFF1F4","#ffffff","#F78FB3","儿童,草莓,奶昔,甜美"],
+["S-KID-04","青草蹦跳","alt","KID","浅","通用","清新","L5","T5","G2","C3","F0","#F4FBF0","#ffffff","#7CBF6E","儿童,青草,绿,户外"],
+["S-KID-05","柠檬黄稚趣","alt","KID","浅","青年","明快","L1","T7","G2","C2","F1","#FFFCEC","#ffffff","#E8C53F","儿童,柠檬,黄,稚趣"],
+["S-KID-06","薰衣草星空","alt","KID","深","儿童","梦幻","L4","T6","G4","C4","F1","#171426","#241F38","#9D8CE8","儿童,星空,紫,梦幻"],
+["S-KID-07","薄荷小熊","alt","KID","浅","通用","软萌","L3","T3","G2","C3","F0","#F0FBF7","#ffffff","#6FC9B0","儿童,薄荷,小熊,软萌"],
+
+["S-BEAU-01","玫瑰金雾","pick","BEAU","浅","女性","精致","L1","T6","G4","C4","F1","#FBF3F1","#ffffff","#D48A7D","美业,玫瑰金,精致,美妆"],
+["S-BEAU-02","暗夜鎏金","pick","BEAU","深","成熟女性","高端","L2","T5","G3","C2","F0","#161113","#241A1E","#C9A24B","美业,黑金,高端,造型"],
+["S-BEAU-03","蜜桃粉釉","pick","BEAU","浅","女性","柔亮","L5","T0","G2","C2","F1","#FFF4F6","#ffffff","#EE93A8","美业,蜜桃,粉釉,护肤"],
+["S-BEAU-04","冷感银白","alt","BEAU","浅","女性","时尚","L3","T2","G1","C4","F0","#F6F7F9","#ffffff","#9AA7B8","美业,银白,冷感,时尚"],
+["S-BEAU-05","莓果紫红","alt","BEAU","深","女性","浓郁","L1","T6","G4","C4","F1","#1A0F16","#2A1824","#C2457E","美业,莓果,紫红,浓艳"],
+["S-BEAU-06","奶杏裸色","alt","BEAU","浅","女性","温柔","L2","T5","G2","C3","F1","#FAF3EC","#ffffff","#C99A76","美业,裸色,奶杏,温柔"],
+
+["S-FOOD-01","焦糖烘焙","pick","FOOD","浅","通用","暖香","L2","T4","G2","C3","F0","#F8F0E6","#ffffff","#B56A3C","餐饮,烘焙,焦糖,暖香"],
+["S-FOOD-02","番茄暖红","alt","FOOD","浅","通用","热闹","L5","T0","G2","C2","F1","#FFF5F0","#ffffff","#D9534A","餐饮,番茄,红,热闹"],
+["S-FOOD-03","抹茶茶饮","alt","FOOD","浅","女性","清新","L1","T5","G2","C3","F0","#F3F7EE","#ffffff","#7FA866","餐饮,茶饮,抹茶,清新"],
+["S-FOOD-04","深咖醇黑","alt","FOOD","深","成熟","醇厚","L3","T4","G3","C3","F0","#191310","#271D17","#A9744F","餐饮,咖啡,深咖,醇厚"],
+["S-FOOD-05","蜜柚橙黄","alt","FOOD","浅","青年","明快","L2","T3","G2","C2","F1","#FFF9EE","#ffffff","#E8A23C","餐饮,蜜柚,橙黄,明快"],
+
+["S-EDU-01","书卷墨蓝","pick","EDU","浅","通用","可信","L1","T2","G1","C5","F0","#F5F7FA","#ffffff","#2F5A86","教育,墨蓝,书卷,培训"],
+["S-EDU-02","暖纸书香","alt","EDU","浅","通用","亲和","L2","T4","G2","C3","F0","#F7F3EA","#ffffff","#8A7248","教育,暖纸,书香,知识"],
+["S-EDU-03","青衿绿","alt","EDU","浅","青年","向上","L3","T1","G1","C5","F1","#F2F7F4","#ffffff","#4E8C6E","教育,青绿,向上,青年"],
+["S-EDU-04","夜读深蓝","alt","EDU","深","成熟","专注","L2","T0","G3","C5","F0","#101826","#1B2536","#5B8DB8","教育,夜读,深蓝,专注"],
+["S-EDU-05","朱砂教研","alt","EDU","浅","通用","稳重","L1","T7","G1","C5","F0","#F8F4F1","#ffffff","#A8443B","教育,朱砂,教研,稳重"],
+
+["S-FIN-01","深藏青律","pick","FIN","深","成熟","稳重","L1","T2","G3","C5","F0","#0F1726","#1B2537","#7A9CC6","金融,深藏青,法律,稳重"],
+["S-FIN-02","银灰正装","alt","FIN","浅","通用","严谨","L3","T0","G1","C5","F0","#F4F6F8","#ffffff","#44566B","金融,银灰,严谨,咨询"],
+["S-FIN-03","金灰信托","alt","FIN","深","成熟","可靠","L2","T5","G3","C2","F0","#131416","#1F2023","#A8925A","金融,金灰,信托,可靠"],
+["S-FIN-04","炭黑法务","alt","FIN","深","成熟","克制","L1","T0","G1","C5","F0","#141517","#202225","#6E7F92","法律,炭黑,法务,克制"],
+["S-FIN-05","米白理性","alt","FIN","浅","通用","专业","L2","T1","G1","C5","F1","#F7F8F9","#ffffff","#3E5C76","金融,米白,理性,专业"],
+
+["S-HEAL-01","青白洁净","pick","HEAL","浅","通用","干净","L2","T0","G2","C4","F1","#F4FAF9","#ffffff","#4FA9A0","医疗,青白,洁净,健康"],
+["S-HEAL-02","薄荷康复","alt","HEAL","浅","通用","舒缓","L1","T5","G2","C3","F0","#F2F9F4","#ffffff","#6FB98F","健康,薄荷,康复,疗愈"],
+["S-HEAL-03","雾蓝安心","alt","HEAL","浅","通用","安心","L3","T2","G2","C4","F0","#F1F6FA","#ffffff","#6E9CC4","医疗,雾蓝,安心,医护"],
+["S-HEAL-04","深青康养","alt","HEAL","深","成熟","沉静","L2","T4","G3","C5","F0","#10191A","#1B2728","#5FA8A0","康养,深青,沉静,疗愈"],
+
+["S-SPORT-01","曜黑橙力","pick","SPORT","深","男","力量","L1","T7","G3","C5","F1","#111214","#1D1F22","#F2642A","运动,曜黑,橙,力量"],
+["S-SPORT-02","原野绿野","alt","SPORT","浅","通用","户外","L5","T5","G2","C2","F0","#F3F6F0","#ffffff","#5E8C4E","户外,原野,绿,运动"],
+["S-SPORT-03","冰蓝极速","alt","SPORT","浅","青年","速度","L3","T2","G1","C4","F1","#F0F7FB","#ffffff","#3B93C4","运动,冰蓝,极速,青年"],
+["S-SPORT-04","暗夜赤练","alt","SPORT","深","通用","激烈","L4","T6","G3","C4","F1","#130F10","#211819","#D94848","运动,暗夜,赤练,激烈"],
+
+["S-CRAFT-01","陶土手作","pick","CRAFT","浅","通用","质朴","L2","T4","G2","C3","F0","#F4EFE8","#ffffff","#A87352","手作,陶土,质朴,匠人"],
+["S-CRAFT-02","麻纸素编","alt","CRAFT","浅","女性","文气","L3","T4","G1","C3","F0","#F5F1E9","#ffffff","#8C8059","文创,麻纸,素编,文气"],
+["S-CRAFT-03","木色暖匠","alt","CRAFT","深","成熟","厚重","L1","T4","G3","C3","F0","#1A1410","#271E17","#B07A4E","手作,木色,匠人,厚重"],
+["S-CRAFT-04","靛蓝手染","alt","CRAFT","浅","通用","自然","L5","T7","G2","C3","F0","#F0F4F5","#ffffff","#4F7E96","文创,靛蓝,手染,自然"],
+
+["S-TOY-01","涂鸦撞色","alt","TOY","浅","青年","个性","L5","T7","G1","C2","F1","#FFFDF6","#ffffff","#7C5CF0","潮玩,涂鸦,撞色,个性"],
+["S-TOY-02","暗夜霓虹","alt","TOY","深","青年","二次元","L4","T6","G4","C4","F1","#0E0C16","#1A1626","#FF5CB8","潮玩,霓虹,暗夜,二次元"],
+["S-TOY-03","积木拼色","alt","TOY","浅","通用","活泼","L3","T1","G2","C2","F0","#F6F7F4","#ffffff","#E8833A","潮玩,积木,拼色,活泼"],
+["S-TOY-04","暗紫电波","alt","TOY","深","青年","潮流","L1","T2","G4","C4","F1","#0F0E1A","#1B1828","#8B7CF6","潮玩,电波,暗紫,潮流"],
+
+["S-WOM-01","柔雾粉杏","pick","WOM","浅","女性","细腻","L1","T6","G4","C4","F1","#FBF4F1","#ffffff","#D99A92","女性,柔雾,粉杏,生活"],
+["S-WOM-02","月光藕荷","alt","WOM","浅","女性","温柔","L2","T5","G2","C3","F0","#F6F2F7","#ffffff","#B39BC4","女性,藕荷,月光,温柔"],
+["S-WOM-03","奶咖居家","alt","WOM","浅","女性","松弛","L3","T4","G2","C3","F0","#F7F2EC","#ffffff","#B98E6A","女性,奶咖,居家,松弛"],
+["S-WOM-04","玫瑰夜话","alt","WOM","深","成熟女性","浪漫","L2","T6","G4","C4","F1","#171016","#251922","#C77A96","女性,玫瑰,夜话,浪漫"]
+];
+
+const TIER_LABEL = {hero:"主推", pick:"精选", alt:"备选"};
+const $ = id => document.getElementById(id);
+const shadeVar = s => s==="深"
+  ? {text:"#F2F0F3",sub:"#9A94A0",line:"#2B2831",btn:"#ffffff"}
+  : {text:"#1E1B18",sub:"#8A8178",line:"#E4DED6",btn:"#1E1B18"};
+
+// 填充族筛选
+const famSel = $("f-family");
+Object.entries(FAMILY).forEach(([k,v])=>{const o=document.createElement("option");o.value=k;o.textContent=v;famSel.appendChild(o);});
+
+function match(d){
+  const q=$("search").value.trim().toLowerCase();
+  const tier=$("f-tier").value, fam=$("f-family").value, shade=$("f-shade").value, aud=$("f-aud").value, fx=$("f-fx").value;
+  const [id,name,tier0,fam0,shade0,aud0,tone,layout,tex,light,card,fx0,bg,cardC,accent,tags]=d;
+  if(tier && tier0!==tier) return false;
+  if(fam && fam0!==fam) return false;
+  if(shade && shade0!==shade) return false;
+  if(aud && !aud0.includes(aud)) return false;
+  if(fx && fx0!==fx) return false;
+  if(q){const hay=(id+" "+name+" "+FAMILY[fam0]+" "+tone+" "+tags).toLowerCase(); if(!hay.includes(q)) return false;}
+  return true;
+}
+
+function card(d){
+  const [id,name,tier0,fam0,shade0,aud0,tone,layout,tex,light,card,fx0,bg,cardC,accent,tags]=d;
+  const v=shadeVar(shade0);
+  return `<div class="swatch">
+    <div class="mini" style="--bg:${bg};--card:${cardC};--accent:${accent};--text:${v.text};--sub:${v.sub};--line:${v.line};--btn-text:${v.btn};">
+      <div>
+        <div class="mini-tag">${FAMILY[fam0]}</div>
+        <div class="mini-title">${name}<br><span>${tone}方向</span></div>
+        <div class="mini-sub">${shade0}色板 · ${aud0} · ${tags.split(",").slice(0,3).join(" / ")}</div>
+        <div class="mini-sub">骨架 ${layout} · 纹理 ${tex} · 光影 ${light} · 卡片 ${card} · 动效 ${fx0}</div>
+        <div class="mini-actions"><span class="btn">选这套</span></div>
+      </div>
+      <img class="mini-avatar" src="assets/whyme.png" alt="头像">
+    </div>
+    <div class="swatch-meta">
+      <div><div class="swatch-name">${name}<span class="badge ${tier0}">${TIER_LABEL[tier0]}</span></div><div class="swatch-id">${id}</div></div>
+      <div class="dots"><span class="dot" style="background:${bg}"></span><span class="dot" style="background:${cardC}"></span><span class="dot" style="background:${accent}"></span></div>
+    </div>
+  </div>`;
+}
+
+function render(){
+  const list=DATA.filter(match);
+  $("total").textContent=DATA.length;
+  const tiers=["hero","pick","alt"];
+  const walls=$("walls"); walls.innerHTML="";
+  let any=false;
+  tiers.forEach(t=>{
+    const arr=list.filter(d=>d[2]===t);
+    if(!arr.length) return;
+    any=true;
+    const head=document.createElement("div");
+    head.className="tier-head";
+    head.innerHTML=`<h2>${TIER_LABEL[t]}</h2><span>${arr.length} 套</span>`;
+    walls.appendChild(head);
+    const grid=document.createElement("div"); grid.className="grid";
+    grid.innerHTML=arr.map(card).join("");
+    walls.appendChild(grid);
+  });
+  $("empty").style.display=any?"none":"block";
+}
+
+["search","f-tier","f-family","f-shade","f-aud","f-fx"].forEach(id=>$(id).addEventListener("input",render));
+render();
+</script>
+</body>
+</html>

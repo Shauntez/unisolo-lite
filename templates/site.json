@@ -6,7 +6,13 @@
       "identity": "〔身份头衔〕"
     },
     "palette": {
-      "id": "〔色板编号〕",
+      "id": "〔套件编号〕",
+      "tier": "〔hero | pick | alt〕",
+      "layout": "〔L1-L5〕",
+      "texture": "〔T0-T7〕",
+      "light": "〔G1-G5〕",
+      "card": "〔C1-C5〕",
+      "fx": "〔F0 | F1〕",
       "mode": "〔dark | light〕",
       "bg": "〔#bg〕",
       "card": "〔#card〕",
